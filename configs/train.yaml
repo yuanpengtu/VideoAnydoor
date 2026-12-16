@@ -1,0 +1,36 @@
+# Paper setting (Sec. 4.1): 512x512, Adam lr 1e-5, 120K iters, global batch 32 on 16 A100, 8 trajectory points.
+# local dirs from the README download step (HF ids also work)
+sdxl_inpaint: pretrained/sdxl-inpainting
+motion_adapter: pretrained/animatediff-motion-adapter-sdxl-beta
+dinov2: pretrained/dinov2-giant
+data: data/train.jsonl
+output_dir: outputs/videoanydoor
+init_ckpt: null   # weights only (trainable params), e.g. a previous stepXXXX.safetensors
+
+num_frames: 16
+size: 512
+num_points: 8        # trajectories per sample (paper: 8)
+max_points: 16       # model capacity for user-supplied points at inference
+nms_radius: 24       # px at `size`, Fig. 3 NMS
+loss_lambda: 20.0    # Eq. (2) lambda (value not given in the paper)
+traj_radius: 16      # px, region "surrounding the trajectory" for A_trj
+weighted_loss: true
+adaptive_t_prob: 0.5
+cond_drop_prob: 0.1  # drop ID tokens + pixel warper together, enables CFG
+
+# all modules except the VAE (paper: frozen DINOv2 is clearly worse, Tab. 4)
+trainable: [unet, controlnet, pixel_warper, id_extractor]
+batch_size: 2        # per GPU; 16 GPUs x 2 = 32
+grad_accum: 1
+lr: 1.0e-5
+optimizer: adamw     # adamw (paper, shard with configs/accelerate_zero2.yaml) | adamw8bit (single GPU)
+weight_decay: 0.0    # plain Adam
+max_grad_norm: 1.0
+max_steps: 120000
+mixed_precision: bf16
+vae_dtype: float32
+gradient_checkpointing: true
+num_workers: 8
+log_every: 20
+save_every: 5000
+seed: 0

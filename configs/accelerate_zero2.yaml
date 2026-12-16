@@ -1,0 +1,15 @@
+# accelerate launch --config_file configs/accelerate_zero2.yaml train.py configs/train.yaml
+# Full fine-tuning (~5.3B trainable params) with fp32 Adam needs the optimizer state sharded (ZeRO-2).
+# bf16 comes from torch autocast (ds_zero2.json "torch_autocast"), fp32 master weights, same numerics as DDP.
+compute_environment: LOCAL_MACHINE
+distributed_type: DEEPSPEED
+deepspeed_config:
+  deepspeed_config_file: configs/ds_zero2.json   # set offload_optimizer.device to "cpu" to fit fewer GPUs
+  zero3_init_flag: false
+machine_rank: 0
+num_machines: 1
+num_processes: 8
+main_training_function: main
+rdzv_backend: static
+same_network: true
+use_cpu: false

@@ -1,0 +1,18 @@
+torch>=2.4
+torchvision
+diffusers>=0.43
+transformers>=5.0
+accelerate>=1.0
+safetensors
+omegaconf
+numpy
+pillow
+opencv-python-headless
+imageio
+imageio-ffmpeg
+pycocotools
+huggingface_hub
+# optional
+bitsandbytes   # optimizer=adamw8bit
+deepspeed      # configs/accelerate_zero2.yaml
+pytest
