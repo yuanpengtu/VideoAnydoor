@@ -17,7 +17,7 @@
     <br>
     <br>
         <a href="https://arxiv.org/pdf/2501.01427"><img src='https://img.shields.io/badge/arXiv-VideoAnydoor-red' alt='Paper PDF'></a>
-        <a href='https://videoanydoor.github.io/'><img src='https://img.shields.io/badge/Project_Page-VideoAnydoor-blue' alt='Project Page'></a>
+        <a href='https://yuanpengtu.github.io/videoanydoor/'><img src='https://img.shields.io/badge/Project_Page-VideoAnydoor-blue' alt='Project Page'></a>
         <!-- <a href='https://mp.weixin.qq.com/s/vDR4kPLqnCUwfPiBNKKV9A'><img src='https://badges.aleen42.com/src/wechat.svg'></a> -->
         <!-- <a href='https://huggingface.co/Shuaishuai0219/Animate-X'><img src='https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Model-yellow'></a> -->
     <br>
@@ -37,6 +37,7 @@ This repository is the official implementation of paper "VideoAnydoor : High-fid
 
 
 ## &#x1F4CC; Updates
+* [2026.12.17] 🔥 The [project page](https://yuanpengtu.github.io/videoanydoor/) has moved to https://yuanpengtu.github.io/videoanydoor/.
 * [2025.1.1] 🔥 Our [paper](https://arxiv.org/pdf/2501.01427) is in public on arxiv.
 * [2025.3.15] 🔥 Our [paper](https://arxiv.org/pdf/2501.01427) is accepted by SIGGRAPH 2025.
 * [2025.12.5] 🔥 We are now organizing the source code and will release it recently. Sorry for the delay.
